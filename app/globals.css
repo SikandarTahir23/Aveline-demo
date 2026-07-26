@@ -2,26 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* Noir & Oxblood base — warm near-black background, bone text (§1) */
+  html {
+    background-color: #0e0d10; /* noir.DEFAULT — prevents white flash before body paints */
   }
-}
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Accessibility floor (§10): visible keyboard focus ring on all
+     keyboard-focused interactive elements, using the bright oxblood so it
+     reads clearly on dark surfaces. Mouse clicks don't trigger it. */
+  :focus-visible {
+    outline: 2px solid #d65068; /* oxblood.bright */
+    outline-offset: 2px;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Cart badge bump (§8 [CSS]): a short overshoot when the count changes. The
+   component re-keys on count so this replays on each add. Reduced-motion is
+   handled by the global guard below and the motion-safe: variant on the badge. */
+@keyframes badge-bump {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Empty-state glyph float (§8 [CSS]): a slow, small vertical drift so the
+   designed empty states feel alive without demanding attention. Reduced-motion
+   is handled by the global guard and the motion-safe: variant on the element. */
+@keyframes empty-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Hero Ken Burns zoom (§8 [CSS]): a slow, unhurried scale(1 → 1.04) over ~20s —
+   one of the two intentionally slow animations, deliberately not a loading
+   state. GPU transform only. Reduced motion is handled by the
+   motion-reduce:animate-none variant on the element and the global guard below. */
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+.hero-kenburns {
+  animation: hero-kenburns 20s ease-out forwards;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Global reduced-motion guard (§8): individual [Motion] components also use
+   useReducedMotion, and [CSS] transitions use the motion-reduce: variant —
+   this is a final backstop so nothing animates against the user's setting. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

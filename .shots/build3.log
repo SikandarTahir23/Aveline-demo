@@ -1,0 +1,47 @@
+  ▲ Next.js 14.2.35
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/34) ...
+   Generating static pages (8/34) 
+   Generating static pages (16/34) 
+   Generating static pages (25/34) 
+ ✓ Generating static pages (34/34)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                        Size     First Load JS
+┌ ○ /                                              3.24 kB         153 kB
+├ ○ /_not-found                                    873 B          88.2 kB
+├ ○ /about                                         585 B           142 kB
+├ ○ /cart                                          5.64 kB         150 kB
+├ ○ /checkout                                      13.9 kB         153 kB
+├ ○ /faqs                                          3.04 kB         131 kB
+├ ○ /policies/payment-options                      566 B           128 kB
+├ ○ /policies/privacy                              566 B           128 kB
+├ ○ /policies/returns                              566 B           128 kB
+├ ○ /policies/terms                                566 B           128 kB
+├ ƒ /shop                                          1.96 kB         151 kB
+├ ● /shop/[category]                               3.35 kB         145 kB
+├   ├ /shop/outerwear
+├   ├ /shop/tailoring
+├   ├ /shop/dresses
+├   └ [+2 more paths]
+├ ● /shop/product/[slug]                           3.16 kB         152 kB
+├   ├ /shop/product/wool-cashmere-overcoat-noir
+├   ├ /shop/product/silk-slip-dress-oxblood
+├   ├ /shop/product/tailored-wool-blazer-charcoal
+├   └ [+11 more paths]
+└ ○ /wishlist                                      1.55 kB         151 kB
++ First Load JS shared by all                      87.3 kB
+  ├ chunks/117-4f5b424f20efdcae.js                 31.7 kB
+  ├ chunks/fd9d1056-b11b2651f33aae7f.js            53.6 kB
+  └ other shared chunks (total)                    1.95 kB
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses getStaticProps)
+ƒ  (Dynamic)  server-rendered on demand
+
